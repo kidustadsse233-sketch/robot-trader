@@ -2,93 +2,278 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>Mobile Robot Trader</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Mobile Robot Trader - Client Portal</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#0b0b0c" />
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
-    body { background-color: #0b0b0c; color: #f5f5f7; min-height: 100dvh; display: flex; justify-content: center; padding: env(safe-area-inset-top, 20px) 20px env(safe-area-inset-bottom, 20px) 20px; user-select: none; }
-    .container { width: 100%; max-width: 440px; }
-    .topbar { display: flex; justify-content: space-between; align-items: center; padding: 12px 4px 24px 4px; }
-    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 14px; letter-spacing: 0.5px; }
-    .badge { background: #1c1c20; border: 1px solid #2e2e36; color: #f5b921; padding: 6px 8px; border-radius: 8px; font-size: 11px; font-weight: 700; }
-    .client-access { font-size: 12px; color: #9ca3af; letter-spacing: 0.6px; }
-    .portal-tag { display: flex; align-items: center; gap: 8px; color: #d4a017; font-size: 12px; font-weight: 600; letter-spacing: 0.6px; margin-bottom: 10px; }
-    h1 { font-size: 32px; font-weight: 700; margin-bottom: 24px; color: #ffffff; }
-    label { display: block; font-size: 14px; color: #e5e7eb; margin-bottom: 10px; font-weight: 500; }
-    .key-input { width: 100%; background-color: #121215; border: 1px solid #27272d; border-radius: 12px; padding: 16px; color: #ffffff; font-size: 16px; letter-spacing: 1px; margin-bottom: 16px; outline: none; transition: border-color 0.2s ease; user-select: text; }
-    .key-input:focus { border-color: #f5b921; }
-    .btn-continue { width: 100%; background-color: #f5b921; color: #111111; border: none; border-radius: 12px; padding: 16px; font-size: 17px; font-weight: 700; cursor: pointer; display: flex; justify-content: center; align-items: center; gap: 8px; transition: background-color 0.2s ease; }
-    .btn-continue:active { background-color: #e0a614; transform: scale(0.98); }
-    .info-box { margin-top: 20px; background-color: #121215; border: 1px solid #27272d; border-radius: 12px; padding: 16px; font-size: 13px; color: #9ca3af; line-height: 1.5; }
-    
-    /* Dashboard Screen (Hidden until login) */
-    #dashboardScreen { display: none; }
-    .card { background: #121215; border: 1px solid #27272d; border-radius: 14px; padding: 18px; margin-bottom: 16px; }
-    .stat-label { font-size: 12px; color: #9ca3af; margin-bottom: 6px; }
-    .stat-val { font-size: 26px; font-weight: 700; color: #f5b921; }
-    .btn-toggle { width: 100%; padding: 16px; border-radius: 12px; border: none; font-size: 16px; font-weight: 700; cursor: pointer; background: #22c55e; color: #000; }
-    .btn-toggle.running { background: #ef4444; color: #fff; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+    body {
+      background-color: #0b0b0c;
+      color: #f5f5f7;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 20px;
+    }
+    .container {
+      width: 100%;
+      max-width: 440px;
+    }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 4px 24px 4px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: 0.5px;
+    }
+    .badge {
+      background: #1c1c20;
+      border: 1px solid #2e2e36;
+      color: #f5b921;
+      padding: 6px 8px;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .client-access {
+      font-size: 12px;
+      color: #9ca3af;
+      letter-spacing: 0.6px;
+    }
+    .portal-tag {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #d4a017;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.6px;
+      margin-bottom: 10px;
+    }
+    h1 {
+      font-size: 32px;
+      font-weight: 700;
+      margin-bottom: 24px;
+      color: #ffffff;
+    }
+    label {
+      display: block;
+      font-size: 14px;
+      color: #e5e7eb;
+      margin-bottom: 10px;
+      font-weight: 500;
+    }
+    .key-input {
+      width: 100%;
+      background-color: #121215;
+      border: 1px solid #27272d;
+      border-radius: 12px;
+      padding: 16px;
+      color: #ffffff;
+      font-size: 16px;
+      letter-spacing: 1px;
+      margin-bottom: 16px;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+    .key-input:focus {
+      border-color: #f5b921;
+    }
+    .btn-continue {
+      width: 100%;
+      background-color: #f5b921;
+      color: #111111;
+      border: none;
+      border-radius: 12px;
+      padding: 16px;
+      font-size: 17px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      transition: background-color 0.2s ease;
+    }
+    .btn-continue:hover {
+      background-color: #e0a614;
+    }
+    .info-box {
+      margin-top: 20px;
+      border-left: 3px solid #22c55e;
+      padding-left: 14px;
+      color: #9ca3af;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    .message {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 14px;
+      display: none;
+    }
+    .error {
+      background-color: rgba(239, 68, 68, 0.12);
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      color: #fca5a5;
+    }
+    .success {
+      background-color: rgba(34, 197, 94, 0.12);
+      border: 1px solid rgba(34, 197, 94, 0.4);
+      color: #86efac;
+    }
+    .dashboard {
+      display: none;
+      margin-top: 24px;
+      background-color: #141418;
+      border: 1px solid #27272f;
+      border-radius: 14px;
+      padding: 18px;
+    }
+    .dashboard h2 {
+      font-size: 18px;
+      margin-bottom: 12px;
+      color: #f5b921;
+    }
+    .status-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 10px 0;
+      border-bottom: 1px solid #222229;
+      font-size: 14px;
+    }
+    .status-row:last-of-type {
+      border-bottom: none;
+    }
+    .bot-toggle {
+      margin-top: 16px;
+      width: 100%;
+      padding: 12px;
+      border-radius: 10px;
+      border: none;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      background-color: #22c55e;
+      color: #08130b;
+      transition: opacity 0.2s ease;
+    }
+    .bot-toggle.stopped {
+      background-color: #ef4444;
+      color: #ffffff;
+    }
   </style>
 </head>
 <body>
   <div class="container">
     <div class="topbar">
-      <div class="brand"><span class="badge">MRT</span><span>ROBOT TRADER</span></div>
-      <span class="client-access" id="headerStatus">CLIENT ACCESS</span>
+      <div class="brand">
+        <span class="badge">BOT</span>
+        <span>MOBILE ROBOT TRADER</span>
+      </div>
+      <div class="client-access">CLIENT ACCESS</div>
     </div>
 
-    <!-- SCREEN 1: LOGIN -->
-    <div id="loginScreen">
-      <div class="portal-tag">● CLIENT PORTAL</div>
-      <h1>Access Terminal</h1>
-      <label for="licenseKey">Enter License Key</label>
-      <input type="text" id="licenseKey" class="key-input" placeholder="MRT-XXXX-XXXX-XXXX" />
-      <button class="btn-continue" onclick="connectPortal()">Continue →</button>
-      <div class="info-box">Enter your active license key to connect your mobile terminal and control your trading robot.</div>
+    <div class="portal-tag">
+      <span>MOBILE ROBOT TRADER · CLIENT PORTAL</span>
     </div>
 
-    <!-- SCREEN 2: DASHBOARD -->
-    <div id="dashboardScreen">
-      <div class="portal-tag">● CONNECTED</div>
-      <h1>Live Terminal</h1>
-      <div class="card">
-        <div class="stat-label">BOT STATUS</div>
-        <div class="stat-val" id="botStateText" style="color:#9ca3af;">STOPPED</div>
+    <h1>Client section</h1>
+
+    <form id="keyForm">
+      <label for="robotKey">Robot Key</label>
+      <input type="text" id="robotKey" class="key-input" value="ROB-PRE-768-273" placeholder="Enter your Robot Key" required />
+      <button type="submit" class="btn-continue">
+        <span>Continue</span>
+        <span>→</span>
+      </button>
+    </form>
+
+    <div id="msgBox" class="message"></div>
+
+    <div class="info-box">
+      Enter your Robot Key and tap Continue to check access. (Demo keys: <strong>ROB-PRE-768-273</strong> or <strong>DEMO-1234</strong>)
+    </div>
+
+    <div id="dashboard" class="dashboard">
+      <h2>Active Bot Control</h2>
+      <div class="status-row">
+        <span>License Key:</span>
+        <strong id="activeKeyDisplay">-</strong>
       </div>
-      <div class="card">
-        <div class="stat-label">ACTIVE LICENSE</div>
-        <div style="font-size:15px; font-weight:600;" id="activeKeyDisplay">---</div>
+      <div class="status-row">
+        <span>Status:</span>
+        <strong id="botStatusText" style="color: #86efac;">Running</strong>
       </div>
-      <button class="btn-toggle" id="botBtn" onclick="toggleBot()">START ROBOT</button>
+      <div class="status-row">
+        <span>Strategy:</span>
+        <span>Auto-Scalp V4</span>
+      </div>
+      <button type="button" id="toggleBotBtn" class="bot-toggle">Pause Robot</button>
     </div>
   </div>
 
   <script>
-    let botRunning = false;
-    function connectPortal() {
-      const key = document.getElementById('licenseKey').value.trim();
-      if (!key) { alert('Please enter your license key.'); return; }
-      document.getElementById('loginScreen').style.display = 'none';
-      document.getElementById('dashboardScreen').style.display = 'block';
-      document.getElementById('headerStatus').textContent = 'ONLINE';
-      document.getElementById('activeKeyDisplay').textContent = key;
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./sw.js');
     }
-    function toggleBot() {
-      botRunning = !botRunning;
-      const btn = document.getElementById('botBtn');
-      const txt = document.getElementById('botStateText');
-      if (botRunning) {
-        btn.textContent = 'STOP ROBOT';
-        btn.classList.add('running');
-        txt.textContent = 'RUNNING';
-        txt.style.color = '#22c55e';
+
+    const validKeys = ["ROB-PRE-768-273", "DEMO-1234"];
+    const form = document.getElementById("keyForm");
+    const msgBox = document.getElementById("msgBox");
+    const dashboard = document.getElementById("dashboard");
+    const toggleBtn = document.getElementById("toggleBotBtn");
+    const statusText = document.getElementById("botStatusText");
+
+    let isRunning = true;
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const enteredKey = document.getElementById("robotKey").value.trim().toUpperCase();
+
+      if (validKeys.includes(enteredKey)) {
+        msgBox.textContent = "Access granted. Loading robot controls...";
+        msgBox.className = "message success";
+        msgBox.style.display = "block";
+        document.getElementById("activeKeyDisplay").textContent = enteredKey;
+        dashboard.style.display = "block";
       } else {
-        btn.textContent = 'START ROBOT';
-        btn.classList.remove('running');
-        txt.textContent = 'STOPPED';
-        txt.style.color = '#9ca3af';
+        msgBox.textContent = "Invalid Robot Key. Please check your key and try again.";
+        msgBox.className = "message error";
+        msgBox.style.display = "block";
+        dashboard.style.display = "none";
       }
-    }
+    });
+
+    toggleBtn.addEventListener("click", () => {
+      isRunning = !isRunning;
+      if (isRunning) {
+        statusText.textContent = "Running";
+        statusText.style.color = "#86efac";
+        toggleBtn.textContent = "Pause Robot";
+        toggleBtn.classList.remove("stopped");
+      } else {
+        statusText.textContent = "Paused";
+        statusText.style.color = "#fca5a5";
+        toggleBtn.textContent = "Start Robot";
+        toggleBtn.classList.add("stopped");
+      }
+    });
   </script>
 </body>
 </html>
