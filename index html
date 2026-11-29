@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>Mobile Robot Trader</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
+    body { background-color: #0b0b0c; color: #f5f5f7; min-height: 100dvh; display: flex; justify-content: center; padding: env(safe-area-inset-top, 20px) 20px env(safe-area-inset-bottom, 20px) 20px; user-select: none; }
+    .container { width: 100%; max-width: 440px; }
+    .topbar { display: flex; justify-content: space-between; align-items: center; padding: 12px 4px 24px 4px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 14px; letter-spacing: 0.5px; }
+    .badge { background: #1c1c20; border: 1px solid #2e2e36; color: #f5b921; padding: 6px 8px; border-radius: 8px; font-size: 11px; font-weight: 700; }
+    .client-access { font-size: 12px; color: #9ca3af; letter-spacing: 0.6px; }
+    .portal-tag { display: flex; align-items: center; gap: 8px; color: #d4a017; font-size: 12px; font-weight: 600; letter-spacing: 0.6px; margin-bottom: 10px; }
+    h1 { font-size: 32px; font-weight: 700; margin-bottom: 24px; color: #ffffff; }
+    label { display: block; font-size: 14px; color: #e5e7eb; margin-bottom: 10px; font-weight: 500; }
+    .key-input { width: 100%; background-color: #121215; border: 1px solid #27272d; border-radius: 12px; padding: 16px; color: #ffffff; font-size: 16px; letter-spacing: 1px; margin-bottom: 16px; outline: none; transition: border-color 0.2s ease; user-select: text; }
+    .key-input:focus { border-color: #f5b921; }
+    .btn-continue { width: 100%; background-color: #f5b921; color: #111111; border: none; border-radius: 12px; padding: 16px; font-size: 17px; font-weight: 700; cursor: pointer; display: flex; justify-content: center; align-items: center; gap: 8px; transition: background-color 0.2s ease; }
+    .btn-continue:active { background-color: #e0a614; transform: scale(0.98); }
+    .info-box { margin-top: 20px; background-color: #121215; border: 1px solid #27272d; border-radius: 12px; padding: 16px; font-size: 13px; color: #9ca3af; line-height: 1.5; }
+    
+    /* Dashboard Screen (Hidden until login) */
+    #dashboardScreen { display: none; }
+    .card { background: #121215; border: 1px solid #27272d; border-radius: 14px; padding: 18px; margin-bottom: 16px; }
+    .stat-label { font-size: 12px; color: #9ca3af; margin-bottom: 6px; }
+    .stat-val { font-size: 26px; font-weight: 700; color: #f5b921; }
+    .btn-toggle { width: 100%; padding: 16px; border-radius: 12px; border: none; font-size: 16px; font-weight: 700; cursor: pointer; background: #22c55e; color: #000; }
+    .btn-toggle.running { background: #ef4444; color: #fff; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="topbar">
+      <div class="brand"><span class="badge">MRT</span><span>ROBOT TRADER</span></div>
+      <span class="client-access" id="headerStatus">CLIENT ACCESS</span>
+    </div>
+
+    <!-- SCREEN 1: LOGIN -->
+    <div id="loginScreen">
+      <div class="portal-tag">● CLIENT PORTAL</div>
+      <h1>Access Terminal</h1>
+      <label for="licenseKey">Enter License Key</label>
+      <input type="text" id="licenseKey" class="key-input" placeholder="MRT-XXXX-XXXX-XXXX" />
+      <button class="btn-continue" onclick="connectPortal()">Continue →</button>
+      <div class="info-box">Enter your active license key to connect your mobile terminal and control your trading robot.</div>
+    </div>
+
+    <!-- SCREEN 2: DASHBOARD -->
+    <div id="dashboardScreen">
+      <div class="portal-tag">● CONNECTED</div>
+      <h1>Live Terminal</h1>
+      <div class="card">
+        <div class="stat-label">BOT STATUS</div>
+        <div class="stat-val" id="botStateText" style="color:#9ca3af;">STOPPED</div>
+      </div>
+      <div class="card">
+        <div class="stat-label">ACTIVE LICENSE</div>
+        <div style="font-size:15px; font-weight:600;" id="activeKeyDisplay">---</div>
+      </div>
+      <button class="btn-toggle" id="botBtn" onclick="toggleBot()">START ROBOT</button>
+    </div>
+  </div>
+
+  <script>
+    let botRunning = false;
+    function connectPortal() {
+      const key = document.getElementById('licenseKey').value.trim();
+      if (!key) { alert('Please enter your license key.'); return; }
+      document.getElementById('loginScreen').style.display = 'none';
+      document.getElementById('dashboardScreen').style.display = 'block';
+      document.getElementById('headerStatus').textContent = 'ONLINE';
+      document.getElementById('activeKeyDisplay').textContent = key;
+    }
+    function toggleBot() {
+      botRunning = !botRunning;
+      const btn = document.getElementById('botBtn');
+      const txt = document.getElementById('botStateText');
+      if (botRunning) {
+        btn.textContent = 'STOP ROBOT';
+        btn.classList.add('running');
+        txt.textContent = 'RUNNING';
+        txt.style.color = '#22c55e';
+      } else {
+        btn.textContent = 'START ROBOT';
+        btn.classList.remove('running');
+        txt.textContent = 'STOPPED';
+        txt.style.color = '#9ca3af';
+      }
+    }
+  </script>
+</body>
+</html>
