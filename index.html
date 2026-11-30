@@ -3,43 +3,51 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#0b0b0c" />
-  <link rel="manifest" href="manifest.json" />
   <title>Mobile Robot Trader - Client Portal</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#0b0b0c" />
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
     body { background-color: #0b0b0c; color: #f5f5f7; min-height: 100vh; display: flex; justify-content: center; padding: 20px; }
-    .container { width: 100%; max-width: 440px; }
+    .container { width: 100%; max-width: 440px; padding-bottom: 40px; }
+    
+    /* Top Header */
     .topbar { display: flex; justify-content: space-between; align-items: center; padding: 12px 4px 24px 4px; }
     .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 14px; letter-spacing: 0.5px; }
     .badge { background: #1c1c20; border: 1px solid #2e2e36; color: #f5b921; padding: 6px 8px; border-radius: 8px; font-size: 11px; font-weight: 700; }
     .client-access { font-size: 12px; color: #9ca3af; letter-spacing: 0.6px; }
-    .portal-tag { display: flex; align-items: center; gap: 8px; color: #d4a017; font-size: 12px; font-weight: 600; letter-spacing: 0.6px; margin-bottom: 10px; }
+    
+    /* Portal Label */
+    .portal-tag { color: #d4a017; font-size: 12px; font-weight: 600; letter-spacing: 0.6px; margin-bottom: 10px; }
     h1 { font-size: 32px; font-weight: 700; margin-bottom: 24px; color: #ffffff; }
-    label { display: block; font-size: 14px; color: #e5e7eb; margin-bottom: 8px; font-weight: 500; }
-    .key-input { width: 100%; background-color: #121215; border: 1px solid #27272d; border-radius: 12px; padding: 15px; color: #ffffff; font-size: 15px; letter-spacing: 0.5px; margin-bottom: 14px; outline: none; }
+    label { display: block; font-size: 14px; color: #e5e7eb; margin-bottom: 10px; font-weight: 500; }
+    
+    .key-input { width: 100%; background-color: #121215; border: 1px solid #27272d; border-radius: 12px; padding: 16px; color: #ffffff; font-size: 15px; letter-spacing: 0.5px; margin-bottom: 16px; outline: none; transition: border-color 0.2s ease; }
     .key-input:focus { border-color: #f5b921; }
-    .btn-continue { width: 100%; background-color: #f5b921; color: #111111; border: none; border-radius: 12px; padding: 16px; font-size: 17px; font-weight: 700; cursor: pointer; display: flex; justify-content: center; align-items: center; gap: 8px; }
-    .status-banner { margin-top: 16px; background-color: rgba(34, 197, 94, 0.12); border: 1px solid rgba(34, 197, 94, 0.3); color: #22c55e; padding: 14px; border-radius: 12px; font-size: 14px; display: none; }
-    .info-box { margin-top: 16px; background-color: #121215; border-left: 3px solid #22c55e; border-radius: 8px; padding: 14px; font-size: 13px; color: #9ca3af; line-height: 1.5; }
-    .info-box strong { color: #ffffff; }
-    .bot-card { margin-top: 20px; background-color: #121215; border: 1px solid #27272d; border-radius: 16px; padding: 20px; display: none; }
-    .bot-card h2 { color: #f5b921; font-size: 18px; margin-bottom: 16px; }
-    .bot-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; font-size: 14px; border-bottom: 1px solid #1e1e24; }
-    .bot-row:last-of-type { border-bottom: none; margin-bottom: 16px; }
-    .bot-row span:first-child { color: #9ca3af; }
-    .bot-row span:last-child { font-weight: 700; color: #ffffff; }
-    .status-green { color: #22c55e !important; }
-    .status-red { color: #ef4444 !important; }
-    .mt5-box { background: #0d0d10; border: 1px solid #222228; border-radius: 12px; padding: 14px; margin-bottom: 16px; }
-    .mt5-title { font-size: 12px; font-weight: 700; color: #f5b921; letter-spacing: 0.6px; margin-bottom: 12px; text-transform: uppercase; }
-    .mt5-input { width: 100%; background: #15151a; border: 1px solid #2c2c35; border-radius: 8px; padding: 11px; color: #fff; font-size: 13px; margin-bottom: 10px; outline: none; }
-    .mt5-input:focus { border-color: #f5b921; }
-    .btn-link { width: 100%; background: #1f1f26; border: 1px solid #f5b921; color: #f5b921; border-radius: 8px; padding: 10px; font-size: 13px; font-weight: 700; cursor: pointer; }
-    .btn-action { width: 100%; border: none; border-radius: 12px; padding: 15px; font-size: 16px; font-weight: 700; cursor: pointer; }
-    .btn-start { background-color: #22c55e; color: #052e16; }
-    .btn-pause { background-color: #ef4444; color: #ffffff; }
-    .log-box { margin-top: 14px; background: #09090b; border: 1px solid #1f1f24; border-radius: 10px; padding: 12px; font-family: monospace; font-size: 12px; color: #9ca3af; max-height: 130px; overflow-y: auto; line-height: 1.5; }
+    
+    .btn-continue { width: 100%; background-color: #f5b921; color: #111111; border: none; border-radius: 12px; padding: 16px; font-size: 17px; font-weight: 700; cursor: pointer; display: flex; justify-content: center; align-items: center; gap: 8px; transition: background-color 0.2s ease; }
+    .btn-continue:hover { background-color: #e0a614; }
+    
+    .status-banner { margin-top: 16px; padding: 14px; border-radius: 12px; font-size: 14px; display: none; }
+    .status-success { background-color: rgba(16, 185, 129, 0.15); border: 1px solid #10b981; color: #34d399; }
+    .status-error { background-color: rgba(239, 68, 68, 0.15); border: 1px solid #ef4444; color: #f87171; }
+    
+    .info-box { margin-top: 20px; border-left: 3px solid #10b981; padding-left: 14px; font-size: 14px; color: #9ca3af; line-height: 1.5; }
+    .info-box strong { color: #e5e7eb; }
+
+    /* Control Cards */
+    .card { margin-top: 24px; background-color: #121215; border: 1px solid #27272d; border-radius: 16px; padding: 20px; display: none; }
+    .card h2 { font-size: 18px; color: #f5b921; margin-bottom: 16px; display: flex; justify-content: space-between; align-items: center; }
+    .row { display: flex; justify-content: space-between; margin-bottom: 12px; font-size: 14px; }
+    .row span:first-child { color: #9ca3af; }
+    .row span:last-child { font-weight: 600; color: #ffffff; }
+    
+    .btn-action { width: 100%; margin-top: 10px; padding: 14px; border-radius: 10px; border: none; font-size: 15px; font-weight: 700; cursor: pointer; color: #fff; }
+    .btn-green { background-color: #10b981; }
+    .btn-red { background-color: #ef4444; }
+    .btn-blue { background-color: #2563eb; }
+
+    .log-box { margin-top: 14px; background: #08080a; border: 1px solid #1f1f24; border-radius: 10px; padding: 12px; font-family: monospace; font-size: 12px; color: #a1a1aa; max-height: 130px; overflow-y: auto; line-height: 1.5; }
   </style>
 </head>
 <body>
@@ -52,144 +60,141 @@
       <span class="client-access">CLIENT ACCESS</span>
     </div>
 
-    <div class="portal-tag">MOBILE ROBOT TRADER • CLIENT PORTAL</div>
+    <div class="portal-tag">MOBILE ROBOT TRADER · CLIENT PORTAL</div>
     <h1>Client section</h1>
 
-    <label for="licenseKey">Robot Key</label>
-    <input type="text" id="licenseKey" class="key-input" value="ROB-PRE-768-273" placeholder="ROB-PRE-768-273" />
+    <label for="robotKey">Robot Key</label>
+    <input type="text" id="robotKey" class="key-input" value="ROB-PRE-768-273" placeholder="Enter your Robot Key" />
 
-    <button class="btn-continue" onclick="checkAccess()">
-      <span>Continue</span>
-      <span>→</span>
-    </button>
+    <button class="btn-continue" onclick="verifyKey()">Continue <span>→</span></button>
 
-    <div class="status-banner" id="accessBanner">Access granted. Loading robot controls...</div>
+    <div id="statusBanner" class="status-banner"></div>
 
     <div class="info-box">
       Enter your Robot Key and tap Continue to check access. (Demo keys: <strong>ROB-PRE-768-273</strong> or <strong>DEMO-1234</strong>)
     </div>
 
-    <div class="bot-card" id="botCard">
+    <!-- Active Bot Control -->
+    <div id="botPanel" class="card">
       <h2>Active Bot Control</h2>
+      <div class="row"><span>License Key:</span><span id="activeKeyDisplay">-</span></div>
+      <div class="row"><span>Status:</span><span id="botStatus" style="color: #f87171;">Paused</span></div>
+      <div class="row"><span>Exness MT5 Link:</span><span id="exnessStatus" style="color: #f87171;">Not Connected</span></div>
+      <button id="toggleBotBtn" class="btn-action btn-red" onclick="toggleBot()">Start Robot</button>
+    </div>
 
-      <div class="bot-row">
-        <span>License Key:</span>
-        <span id="displayKey">ROB-PRE-768-273</span>
-      </div>
-      <div class="bot-row">
-        <span>Exness MT5:</span>
-        <span id="displayMt5" class="status-red">Not Connected</span>
-      </div>
-      <div class="bot-row">
-        <span>Status:</span>
-        <span id="botStatus" class="status-red">Stopped</span>
-      </div>
-      <div class="bot-row">
-        <span>Strategy:</span>
-        <span>Auto-Scalp V4</span>
-      </div>
+    <!-- Exness MT5 Cloud Bridge -->
+    <div id="exnessPanel" class="card">
+      <h2>Exness MT5 Connection</h2>
+      <label for="metaAccountId">MetaApi Account ID</label>
+      <input type="text" id="metaAccountId" class="key-input" placeholder="e.g. b5950dcd-1234-4abc-9def-..." />
 
-      <div class="mt5-box">
-        <div class="mt5-title">Exness MT5 Bridge Settings</div>
-        <input type="text" id="mt5Login" class="mt5-input" value="134334090" placeholder="Exness MT5 Login (134334090)" />
-        <input type="text" id="mt5Server" class="mt5-input" value="Exness-MT5Real9" placeholder="Exness Server (Exness-MT5Real9)" />
-        <input type="text" id="metaAccountId" class="mt5-input" placeholder="Paste MetaApi Account ID" />
-        <input type="password" id="metaToken" class="mt5-input" placeholder="Paste MetaApi API Token" />
-        <button class="btn-link" onclick="connectExness()">Link Exness Account</button>
+      <label for="metaToken">MetaApi API Token</label>
+      <input type="password" id="metaToken" class="key-input" placeholder="Paste your MetaApi Token" />
+
+      <label for="tradeSymbol">Symbol & Lot Size</label>
+      <div style="display: flex; gap: 10px;">
+        <input type="text" id="tradeSymbol" class="key-input" value="XAUUSDm" style="flex: 2;" />
+        <input type="number" id="tradeVolume" class="key-input" value="0.01" step="0.01" style="flex: 1;" />
       </div>
 
-      <button class="btn-action btn-start" id="toggleBtn" onclick="toggleRobot()">
-        Start Robot
-      </button>
-
-      <div class="log-box" id="logBox">
-        > Waiting for Exness MT5 connection...
-      </div>
+      <button class="btn-action btn-blue" onclick="connectExness()">Connect & Verify Exness MT5</button>
+      <div id="terminalLog" class="log-box">[SYSTEM] Waiting for Exness MT5 bridge credentials...</div>
     </div>
   </div>
 
   <script>
-    if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('./sw.js').catch(() => {});
-    }
-
-    const META_BASE = 'https://agiliumtrade.ai';
-    let running = false;
+    const validKeys = ["ROB-PRE-768-273", "DEMO-1234"];
+    let botRunning = false;
+    let exnessConnected = false;
     let tradeLoop = null;
-    const validKeys = ['ROB-PRE-768-273', 'DEMO-1234'];
 
     window.onload = () => {
-      const saved = JSON.parse(localStorage.getItem('exness_mt5_cfg') || 'null');
-      if (saved) {
-        document.getElementById('mt5Login').value = saved.login || '134334090';
-        document.getElementById('mt5Server').value = saved.server || 'Exness-MT5Real9';
-        document.getElementById('metaAccountId').value = saved.accountId || '';
-        document.getElementById('metaToken').value = saved.token || '';
-        updateMt5Badge(saved.login, saved.server);
-      }
+      const savedId = localStorage.getItem("mrt_meta_id");
+      const savedToken = localStorage.getItem("mrt_meta_token");
+      if (savedId) document.getElementById("metaAccountId").value = savedId;
+      if (savedToken) document.getElementById("metaToken").value = savedToken;
     };
 
-    function logMsg(text) {
-      const box = document.getElementById('logBox');
+    function addLog(msg) {
+      const box = document.getElementById("terminalLog");
       const time = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
-      box.innerHTML += `<div>[${time}] ${text}</div>`;
+      box.innerHTML += `<div>[${time}] ${msg}</div>`;
       box.scrollTop = box.scrollHeight;
     }
 
-    function checkAccess() {
-      const key = document.getElementById('licenseKey').value.trim().toUpperCase();
-      if (!validKeys.includes(key)) {
-        alert('Invalid Robot Key. Please use ROB-PRE-768-273 or DEMO-1234.');
-        return;
-      }
-      document.getElementById('accessBanner').style.display = 'block';
-      document.getElementById('displayKey').textContent = key;
-      document.getElementById('botCard').style.display = 'block';
-    }
+    function verifyKey() {
+      const input = document.getElementById("robotKey").value.trim().toUpperCase();
+      const banner = document.getElementById("statusBanner");
+      const botPanel = document.getElementById("botPanel");
+      const exnessPanel = document.getElementById("exnessPanel");
 
-    function updateMt5Badge(login, server) {
-      const el = document.getElementById('displayMt5');
-      el.textContent = `#${login} (${server})`;
-      el.className = 'status-green';
+      banner.style.display = "block";
+
+      if (validKeys.includes(input)) {
+        banner.className = "status-banner status-success";
+        banner.textContent = "Access granted. Loading robot controls...";
+        document.getElementById("activeKeyDisplay").textContent = input;
+        botPanel.style.display = "block";
+        exnessPanel.style.display = "block";
+      } else {
+        banner.className = "status-banner status-error";
+        banner.textContent = "Invalid Robot Key. Please check your key and try again.";
+        botPanel.style.display = "none";
+        exnessPanel.style.display = "none";
+      }
     }
 
     async function connectExness() {
-      const login = document.getElementById('mt5Login').value.trim();
-      const server = document.getElementById('mt5Server').value.trim();
-      const accountId = document.getElementById('metaAccountId').value.trim();
-      const token = document.getElementById('metaToken').value.trim();
+      const accountId = document.getElementById("metaAccountId").value.trim();
+      const token = document.getElementById("metaToken").value.trim();
+      const statusEl = document.getElementById("exnessStatus");
 
       if (!accountId || !token) {
-        alert('Please paste both your MetaApi Account ID and API Token.');
+        addLog("ERROR: Enter both MetaApi Account ID and Token.");
         return;
       }
 
-      localStorage.setItem('exness_mt5_cfg', JSON.stringify({ login, server, accountId, token }));
-      updateMt5Badge(login, server);
-      logMsg(`Connecting Exness #${login} (${server}) via London bridge...`);
+      localStorage.setItem("mrt_meta_id", accountId);
+      localStorage.setItem("mrt_meta_token", token);
+      addLog("Verifying connection with Exness MT5 via MetaApi...");
 
       try {
-        const res = await fetch(`${META_BASE}/users/current/accounts/${accountId}/account-information`, {
-          headers: { 'auth-token': token }
+        const res = await fetch(`https://agiliumtrade.ai{accountId}/account-information`, {
+          method: "GET",
+          headers: {
+            "auth-token": token,
+            "Content-Type": "application/json"
+          }
         });
-        const data = await res.json();
+
         if (res.ok) {
-          logMsg(`CONNECTED! Balance: $${data.balance} ${data.currency} | Leverage: 1:${data.leverage}`);
+          const data = await res.json();
+          exnessConnected = true;
+          statusEl.textContent = `Connected (${data.broker || "Exness"})`;
+          statusEl.style.color = "#34d399";
+          addLog(`SUCCESS: Linked to Exness Account #${data.login} | Balance: $${data.balance}`);
         } else {
-          logMsg(`Error: ${data.message || 'Verify MetaApi Account ID & Token.'}`);
+          exnessConnected = false;
+          statusEl.textContent = "Auth Failed";
+          statusEl.style.color = "#f87171";
+          addLog(`FAILED (${res.status}): Check Account ID, Token, or Server Region.`);
         }
-      } catch (e) {
-        logMsg(`Saved config. Check internet or MetaApi deployment status.`);
+      } catch (err) {
+        addLog("NETWORK ERROR: Could not reach MetaApi cloud bridge.");
       }
     }
 
-    async function sendMt5Order(accountId, token) {
+    async function executeExnessTrade(actionType) {
+      const accountId = document.getElementById("metaAccountId").value.trim();
+      const token = document.getElementById("metaToken").value.trim();
+      const symbol = document.getElementById("tradeSymbol").value.trim();
+      const volume = parseFloat(document.getElementById("tradeVolume").value);
+
+      addLog(`Sending ${actionType} ${volume} ${symbol} to Exness MT5...`);
+
       try {
-        const res = await fetch(`${META_BASE}/users/current/accounts/${accountId}/trade`, {
-          method: 'POST',
+        const res = await fetch(`https://agiliumtrade.ai{accountId}/trade`, {
+          method: "POST",
           headers: {
-            'Content-Type': 'application/json',
-            'auth-token': token
-          },
-          body: JSON.stringify({
-            actionType: 'ORDER_TYPE_BUY',
+            "auth-token": token,
